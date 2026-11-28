@@ -130,7 +130,7 @@ textarea{direction:ltr;text-align:left;font-size:12px;resize:vertical}
     <div class="nt" id="bm"></div>
   </div>
   <div class="sec"><h3><i data-i="Info"></i><span data-t="aboutH">x</span></h3>
-    <div class="srow"><span data-t="ver">x</span><b><span id="vl">۲۶</span></b></div>
+    <div class="srow"><span data-t="ver">x</span><b><span id="vl">۲۷</span></b></div>
     <p class="nt" id="of" style="margin:0 0 8px">حالت آفلاین: در حال بررسی…</p>
     <button class="cp" data-a="up" style="margin-top:0" data-t="upd">x</button>
     <p class="nt" style="margin-bottom:0" data-t="iosNote">x</p>
@@ -215,7 +215,7 @@ if(busy){t=tr('syncing');c='sy'}else if(navigator.onLine===false||stat=='off'){t
 e.textContent=t;e.className='sb '+c}
 async function dk(u,p){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveBits']),b=await crypto.subtle.deriveBits({name:'PBKDF2',salt:new TextEncoder().encode('ledger.v1:'+u),iterations:150000,hash:'SHA-256'},k,256);return hex(b)}
 function acView(){document.body.classList.toggle('locked',!A);const v=A?$('#acv'):$('#gv');if(!v)return;
-if(A){v.innerHTML=`<div class="who"><div class="av">${esc((A.u[0]||'?').toUpperCase())}</div><div class="wm"><small>${tr('accH')}</small><b dir="ltr">${esc(A.u)}</b></div></div><label class="srow"><span>${tr('keepMe')}</span><span class="tgl"><input type="checkbox" data-a="kp" ${A.keep===false?'':'checked'}></span></label><button class="cp" data-a="sy" style="margin-top:4px"><span class="bi">${ic(['RefreshCw'],15,'currentColor')}${tr('syncNow')}</span></button>`;return}
+if(A){v.innerHTML=`<div class="who"><div class="av">${esc((A.u[0]||'?').toUpperCase())}</div><div class="wm"><small>${tr('accH')}</small><b dir="ltr">${esc(A.u)}</b></div></div><label class="srow"><span>${tr('keepMe')}</span><span class="tgl"><input type="checkbox" data-a="kp" ${A.keep===false?'':'checked'}></span></label>`;return}
 cl();v.innerHTML=`<div class="tg"><button class="${amode=='login'?'on pri':''}" data-a="am" data-v="login">${tr('login')}</button><button class="${amode=='signup'?'on pri':''}" data-a="am" data-v="signup">${tr('signup')}</button></div><div class="fl"><label>${tr('userLbl')}</label><input id="au" dir="ltr" autocapitalize="none" autocomplete="username" value="${esc(av)}"></div><div class="fl"><label>${tr('passLbl')}</label><input id="ap" type="password" dir="ltr" autocomplete="${amode=='login'?'current-password':'new-password'}"></div>${amode=='signup'?'<div class="fl"><label>'+tr('inviteLbl')+'</label><input id="ai" dir="ltr" autocapitalize="none"></div>':''}<label class="ck"><input type="checkbox" id="ak" ${lg('ledger-keep')===false?'':'checked'}><span>${tr('keepMe')}</span></label><p class="nt" style="margin:0 0 6px">${tr('keepNote')}</p><div class="er" id="ae">${esc(smsg)}</div><button class="go" data-a="ao">${amode=='login'?tr('login'):tr('mkAcc')}</button><p class="nt">${tr('noRecover')}</p>`}
 function startSession(u,keep,t,k){curK=k;openUser(u,keep,t);try{localStorage.setItem('ledger-last',u)}catch(e){}
 const old=lg('ledger-v1');if(old&&old.transactions&&(!old.owner||old.owner==u)){S=merge(S,norm(old));ls(dkey(u),S);pend++;ls(pkey(u),pend);ld('ledger-v1')}
