@@ -24,7 +24,7 @@ html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 14px Vazirmatn,system-ui,sans-serif;padding:14px 14px 104px;-webkit-text-size-adjust:100%}
 .w{max-width:640px;margin:0 auto}
 button{font-family:inherit;cursor:pointer;transition:transform .12s}button:active{transform:scale(.97)}
-.hd{display:flex;align-items:center;gap:10px;margin-bottom:14px}.hd h1{font-size:21px;font-weight:700;margin:0;flex:1}
+.hd{display:flex;align-items:center;gap:10px;margin-bottom:14px}.hd h1{font-size:23px;font-weight:800;margin:0;flex:1}
 .ib{border:0;background:var(--cd);box-shadow:var(--sh);color:var(--pr);border-radius:50%;width:42px;height:42px;display:flex;align-items:center;justify-content:center;padding:0}
 .card{background:var(--cd);border-radius:20px;box-shadow:var(--sh)}
 .mn{margin-bottom:14px;display:flex;align-items:center;gap:8px}.mn .lb{display:none}
@@ -44,7 +44,7 @@ button{font-family:inherit;cursor:pointer;transition:transform .12s}button:activ
 .chip{flex:1;background:rgba(255,255,255,.14);border-radius:14px;padding:10px 12px;display:flex;align-items:center;gap:10px;min-width:0}
 .chip small{display:block;font-size:12px;color:rgba(255,255,255,.75)}.chip b{font-size:14px;font-weight:700}
 .ci{width:30px;height:30px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;flex:none}.ci.g{color:#1F8A5B}.ci.r{color:#C8443C}
-.rows{padding:4px 16px}.rows.cap{max-height:343px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}.la{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;border:0;border-top:1px solid var(--ln);background:none;color:var(--pr);font:inherit;font-size:13px;font-weight:700;padding:11px 0;cursor:pointer}.la svg{transition:transform .2s}.la.up svg{transform:rotate(180deg)}#ud{position:fixed;left:50%;transform:translateX(-50%) translateY(16px);bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:30;background:#1E293B;color:#fff;border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:9px 10px 9px 16px;display:flex;align-items:center;gap:14px;font-size:14px;box-shadow:0 8px 22px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:.2s}#ud.on{opacity:1;transform:translateX(-50%);pointer-events:auto}#ud button{background:rgba(255,255,255,.16);color:#fff;border:0;border-radius:10px;padding:7px 14px;font:inherit;font-weight:700}.r{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--ln)}.r:last-child{border:0}
+.rows{padding:4px 16px}.rows.cap{padding-bottom:22px;-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 26px),transparent);max-height:343px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}.la{display:flex;align-items:center;justify-content:center;gap:6px;width:auto;margin:10px auto 14px;border:0;border-radius:999px;background:rgba(41,74,141,.10);background:color-mix(in srgb,var(--pr) 13%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--pr);font:inherit;font-size:13px;font-weight:700;padding:9px 20px;box-shadow:0 4px 14px rgba(41,74,141,.22);cursor:pointer}.la svg{transition:transform .2s}.la.up svg{transform:rotate(180deg)}#ud{position:fixed;left:50%;transform:translateX(-50%) translateY(16px);bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:30;background:#1E293B;color:#fff;border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:9px 10px 9px 16px;display:flex;align-items:center;gap:14px;font-size:14px;box-shadow:0 8px 22px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:.2s}#ud.on{opacity:1;transform:translateX(-50%);pointer-events:auto}#ud button{background:rgba(255,255,255,.16);color:#fff;border:0;border-radius:10px;padding:7px 14px;font:inherit;font-weight:700}.r{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--ln)}.r:last-child{border:0}
 .tile{width:42px;height:42px;border-radius:13px;display:flex;align-items:center;justify-content:center;flex:none}
 .rm{flex:1;min-width:0}.rm b{display:block;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rm small{color:var(--mu);font-size:12px}
 .am{font-weight:700;white-space:nowrap;font-size:14px}.income{color:var(--md)}.expense{color:var(--c2)}
@@ -93,9 +93,9 @@ textarea{direction:ltr;text-align:left;font-size:12px;resize:vertical}
 </style>
 </head>
 <body class="locked">
-<div id="gate"><div class="gw"><div class="sg" style="margin:0 0 18px"><button data-a="lg" data-v="fa">فارسی</button><button data-a="lg" data-v="en">English</button></div><h1>dakhl</h1><p class="nt" data-t="intro"></p><div id="gv"></div></div></div>
+<div id="gate"><div class="gw"><div class="sg" style="margin:0 0 18px"><button data-a="lg" data-v="fa">فارسی</button><button data-a="lg" data-v="en">English</button></div><h1 data-t="appName">دخل</h1><p class="nt" data-t="intro"></p><div id="gv"></div></div></div>
 <div class="w">
-  <div class="hd"><div style="flex:1;min-width:0"><h1>dakhl</h1><span id="sb" class="sb" hidden></span></div><button class="ib" id="acb" data-a="acct" aria-label="تنظیمات"></button></div>
+  <div class="hd"><div style="flex:1;min-width:0"><h1 data-t="appName">دخل</h1><span id="sb" class="sb" hidden></span></div><button class="ib" id="acb" data-a="acct" aria-label="تنظیمات"></button></div>
   <div class="mn"><div class="lb" id="lb"></div><div class="ps" id="ps"></div><i class="dv"></i><div id="ys"></div><div id="yl"></div></div>
   <div class="st" id="st"></div>
   <div class="card" id="ls"></div>
@@ -131,7 +131,7 @@ textarea{direction:ltr;text-align:left;font-size:12px;resize:vertical}
     <div class="nt" id="bm"></div>
   </div>
   <div class="sec"><h3><i data-i="Info"></i><span data-t="aboutH">x</span></h3>
-    <div class="srow"><span data-t="ver">x</span><b><span id="vl">۳۱</span></b></div>
+    <div class="srow"><span data-t="ver">x</span><b><span id="vl">۳۲</span></b></div>
     <p class="nt" id="of" style="margin:0 0 8px">حالت آفلاین: در حال بررسی…</p>
     <button class="cp" data-a="up" style="margin-top:0" data-t="upd">x</button>
     <p class="nt" style="margin-bottom:0" data-t="iosNote">x</p>
@@ -158,6 +158,7 @@ const catIc=(n,s,c,x)=>ic(IM[n]||['Tag'],s,c,x);
 const CAT_EN={'خوراک و رستوران':'Food & dining','حمل‌ونقل':'Transport','مسکن و اجاره':'Housing & rent','قبوض و شارژ':'Bills & utilities','خرید و پوشاک':'Shopping & clothes','درمان و سلامت':'Health','تفریح و سرگرمی':'Entertainment','آموزش':'Education','متفرقه':'Other','حقوق':'Salary','کسب‌وکار':'Business','سرمایه‌گذاری':'Investments','هدیه':'Gifts'};
 const cn=n=>LG=='en'&&CAT_EN[n]||n,ds=t=>t.description==t.category?cn(t.category):t.description;
 const TX={fa:{
+appName:'دخل',
 deleted:'حذف شد',undo:'بازگردانی',smsMulti:'{0} پیامک پیدا شد.{1}',smsSkip:' ({0} مورد ناقص ردشد)',smsAll:'ثبت همه ({0})',smsAllNote:'همه با دسته‌ی «متفرقه» ثبت می‌شن؛ بعداً با مداد دسته رو عوض کن.',xCsv:'خروجی CSV (اکسل)',xJson:'خروجی JSON (فایل)',xDone:'فایل آماده شد.',xFail:'ساخت فایل ممکن نشد.',
 showAll:'نمایش همه تراکنش‌ها',showLess:'نمایش کمتر',intro:'برای دیدن و ثبت داده‌هات وارد شو یا ثبت‌نام کن. داده‌ها فقط بعد از ورود نمایش داده می‌شن.',settings:'تنظیمات',smsSum:'پر کردن از پیامک بانک',smsPh:'متن پیامک بانک رو اینجا بچسبون (چند پیامک؟ بینشون یه خط خالی بذار)',expense:'خرج',income:'درآمد',amtLbl:'مبلغ (تومان)',amPh:'مثلاً ۲۵۰٬۰۰۰',descLbl:'توضیحات (اختیاری)',dsPh:'مثلاً ناهار با دوستان',catLbl:'دسته‌بندی',nnPh:'نام دسته جدید',dateLbl:'تاریخ',newTx:'تراکنش جدید',editTx:'ویرایش تراکنش',saveBtn:'ثبت در دفتر',saveEdit:'ذخیره تغییرات',
 langH:'زبان',appear:'ظاهر اپ',thAuto:'خودکار',thLight:'روز',thDark:'شب',thNote:'«خودکار» از حالت روز/شب خود گوشی پیروی می‌کنه.',accH:'حساب کاربری',bkH:'پشتیبان‌گیری و بازیابی',bkNote:'یه نسخه از همه‌ی تراکنش‌هات رو کپی کن و یه جای امن نگه دار. هر وقت لازم شد از همون برمی‌گردونی.',bkCopy:'کپی متن پشتیبان',bkShow:'نمایش متن پشتیبان',bkRest:'بازیابی از پشتیبان',bkPh:'متن پشتیبان رو اینجا جای‌گذاری کن...',bkGo:'بازیابی (اضافه به دفتر فعلی)',aboutH:'درباره‌ی اپ',ver:'نسخه‌ی اپ',upd:'به‌روزرسانی اپ (بدون حذف داده‌ها)',iosNote:'نصب روی آیفون: در Safari دکمه Share ← Add to Home Screen.',fab:'افزودن تراکنش',
@@ -171,6 +172,7 @@ heroLbl:'مانده این ماه · {0} {1}',toman:'تومان',carry:'شامل
 smsNoAmt:'مبلغ رو پیدا نکردم؛ دستی وارد کن.',smsTypeUnk:'نوع تشخیص داده نشد',smsRial:' (پیامک ریال بود، تبدیل شد)',smsNoDate:' · تاریخ پیدا نشد، امروز گذاشته شد',smsEnd:'. دسته رو انتخاب و ثبت کن.',
 copied:'کپی شد.',selected:'متن انتخاب شد؛ دستی کپی کن.',restored:'بازیابی انجام شد.',badFmt:'فرمت متن پشتیبان درست نیست.'},
 en:{
+appName:'dakhl',
 deleted:'Deleted',undo:'Undo',smsMulti:'{0} messages found.{1}',smsSkip:' ({0} incomplete skipped)',smsAll:'Add all ({0})',smsAllNote:'All are added under "Misc"; change the category later with the pencil.',xCsv:'Export CSV (Excel)',xJson:'Export JSON (file)',xDone:'File ready.',xFail:'Could not create the file.',
 showAll:'Show all transactions',showLess:'Show less',intro:'Sign in or sign up to see and record your data. Your data is shown only after you sign in.',settings:'Settings',smsSum:'Fill from a bank SMS',smsPh:'Paste the bank SMS text here (several? separate with a blank line)',expense:'Expense',income:'Income',amtLbl:'Amount (Toman)',amPh:'e.g. 250,000',descLbl:'Description (optional)',dsPh:'e.g. Lunch with friends',catLbl:'Category',nnPh:'New category name',dateLbl:'Date',newTx:'New transaction',editTx:'Edit transaction',saveBtn:'Add to ledger',saveEdit:'Save changes',
 langH:'Language',appear:'Appearance',thAuto:'Auto',thLight:'Light',thDark:'Dark',thNote:'“Auto” follows your phone’s light/dark setting.',accH:'Account',bkH:'Backup and restore',bkNote:'Copy a backup of all your transactions and keep it somewhere safe. You can restore from it any time.',bkCopy:'Copy backup text',bkShow:'Show backup text',bkRest:'Restore from backup',bkPh:'Paste the backup text here...',bkGo:'Restore (adds to current ledger)',aboutH:'About',ver:'App version',upd:'Update app (keeps your data)',iosNote:'Install on iPhone: in Safari tap Share → Add to Home Screen.',fab:'Add transaction',
