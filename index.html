@@ -44,7 +44,7 @@ button{font-family:inherit;cursor:pointer;transition:transform .12s}button:activ
 .chip{flex:1;background:rgba(255,255,255,.14);border-radius:14px;padding:10px 12px;display:flex;align-items:center;gap:10px;min-width:0}
 .chip small{display:block;font-size:12px;color:rgba(255,255,255,.75)}.chip b{font-size:14px;font-weight:700}
 .ci{width:30px;height:30px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;flex:none}.ci.g{color:#1F8A5B}.ci.r{color:#C8443C}
-.rows{padding:4px 16px}.r{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--ln)}.r:last-child{border:0}
+.rows{padding:4px 16px}.rows.cap{max-height:343px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}.la{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;border:0;border-top:1px solid var(--ln);background:none;color:var(--pr);font:inherit;font-size:13px;font-weight:700;padding:11px 0;cursor:pointer}.la svg{transition:transform .2s}.la.up svg{transform:rotate(180deg)}.r{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--ln)}.r:last-child{border:0}
 .tile{width:42px;height:42px;border-radius:13px;display:flex;align-items:center;justify-content:center;flex:none}
 .rm{flex:1;min-width:0}.rm b{display:block;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rm small{color:var(--mu);font-size:12px}
 .am{font-weight:700;white-space:nowrap;font-size:14px}.income{color:var(--md)}.expense{color:var(--c2)}
@@ -130,7 +130,7 @@ textarea{direction:ltr;text-align:left;font-size:12px;resize:vertical}
     <div class="nt" id="bm"></div>
   </div>
   <div class="sec"><h3><i data-i="Info"></i><span data-t="aboutH">x</span></h3>
-    <div class="srow"><span data-t="ver">x</span><b><span id="vl">۲۹</span></b></div>
+    <div class="srow"><span data-t="ver">x</span><b><span id="vl">۳۰</span></b></div>
     <p class="nt" id="of" style="margin:0 0 8px">حالت آفلاین: در حال بررسی…</p>
     <button class="cp" data-a="up" style="margin-top:0" data-t="upd">x</button>
     <p class="nt" style="margin-bottom:0" data-t="iosNote">x</p>
@@ -157,7 +157,7 @@ const catIc=(n,s,c,x)=>ic(IM[n]||['Tag'],s,c,x);
 const CAT_EN={'خوراک و رستوران':'Food & dining','حمل‌ونقل':'Transport','مسکن و اجاره':'Housing & rent','قبوض و شارژ':'Bills & utilities','خرید و پوشاک':'Shopping & clothes','درمان و سلامت':'Health','تفریح و سرگرمی':'Entertainment','آموزش':'Education','متفرقه':'Other','حقوق':'Salary','کسب‌وکار':'Business','سرمایه‌گذاری':'Investments','هدیه':'Gifts'};
 const cn=n=>LG=='en'&&CAT_EN[n]||n,ds=t=>t.description==t.category?cn(t.category):t.description;
 const TX={fa:{
-intro:'برای دیدن و ثبت داده‌هات وارد شو یا ثبت‌نام کن. داده‌ها فقط بعد از ورود نمایش داده می‌شن.',settings:'تنظیمات',smsSum:'پر کردن از پیامک بانک',smsPh:'متن پیامک بانک رو اینجا بچسبون',expense:'خرج',income:'درآمد',amtLbl:'مبلغ (تومان)',amPh:'مثلاً ۲۵۰٬۰۰۰',descLbl:'توضیحات (اختیاری)',dsPh:'مثلاً ناهار با دوستان',catLbl:'دسته‌بندی',nnPh:'نام دسته جدید',dateLbl:'تاریخ',newTx:'تراکنش جدید',editTx:'ویرایش تراکنش',saveBtn:'ثبت در دفتر',saveEdit:'ذخیره تغییرات',
+showAll:'نمایش همه تراکنش‌ها',showLess:'نمایش کمتر',intro:'برای دیدن و ثبت داده‌هات وارد شو یا ثبت‌نام کن. داده‌ها فقط بعد از ورود نمایش داده می‌شن.',settings:'تنظیمات',smsSum:'پر کردن از پیامک بانک',smsPh:'متن پیامک بانک رو اینجا بچسبون',expense:'خرج',income:'درآمد',amtLbl:'مبلغ (تومان)',amPh:'مثلاً ۲۵۰٬۰۰۰',descLbl:'توضیحات (اختیاری)',dsPh:'مثلاً ناهار با دوستان',catLbl:'دسته‌بندی',nnPh:'نام دسته جدید',dateLbl:'تاریخ',newTx:'تراکنش جدید',editTx:'ویرایش تراکنش',saveBtn:'ثبت در دفتر',saveEdit:'ذخیره تغییرات',
 langH:'زبان',appear:'ظاهر اپ',thAuto:'خودکار',thLight:'روز',thDark:'شب',thNote:'«خودکار» از حالت روز/شب خود گوشی پیروی می‌کنه.',accH:'حساب کاربری',bkH:'پشتیبان‌گیری و بازیابی',bkNote:'یه نسخه از همه‌ی تراکنش‌هات رو کپی کن و یه جای امن نگه دار. هر وقت لازم شد از همون برمی‌گردونی.',bkCopy:'کپی متن پشتیبان',bkShow:'نمایش متن پشتیبان',bkRest:'بازیابی از پشتیبان',bkPh:'متن پشتیبان رو اینجا جای‌گذاری کن...',bkGo:'بازیابی (اضافه به دفتر فعلی)',aboutH:'درباره‌ی اپ',ver:'نسخه‌ی اپ',upd:'به‌روزرسانی اپ (بدون حذف داده‌ها)',iosNote:'نصب روی آیفون: در Safari دکمه Share ← Add to Home Screen.',fab:'افزودن تراکنش',
 offChk:'حالت آفلاین: در حال بررسی…',ofReady:'حالت آفلاین: آماده ✓',ofWait:'حالت آفلاین: هنوز فعال نشده (یک بار با اینترنت باز کن و دوباره امتحان کن)',ofNo:'حالت آفلاین: این مرورگر پشتیبانی نمی‌کنه',
 syncing:'در حال هماهنگ‌سازی…',offline:'آفلاین',offPend:'آفلاین · {0} تغییر هماهنگ‌نشده',authNeed:'برای هماهنگ‌سازی، خارج و دوباره وارد شو',pendS:'● {0} تغییر هماهنگ‌نشده',synced:'✓ هماهنگ',
@@ -169,7 +169,7 @@ heroLbl:'مانده این ماه · {0} {1}',toman:'تومان',carry:'شامل
 smsNoAmt:'مبلغ رو پیدا نکردم؛ دستی وارد کن.',smsTypeUnk:'نوع تشخیص داده نشد',smsRial:' (پیامک ریال بود، تبدیل شد)',smsNoDate:' · تاریخ پیدا نشد، امروز گذاشته شد',smsEnd:'. دسته رو انتخاب و ثبت کن.',
 copied:'کپی شد.',selected:'متن انتخاب شد؛ دستی کپی کن.',restored:'بازیابی انجام شد.',badFmt:'فرمت متن پشتیبان درست نیست.'},
 en:{
-intro:'Sign in or sign up to see and record your data. Your data is shown only after you sign in.',settings:'Settings',smsSum:'Fill from a bank SMS',smsPh:'Paste the bank SMS text here',expense:'Expense',income:'Income',amtLbl:'Amount (Toman)',amPh:'e.g. 250,000',descLbl:'Description (optional)',dsPh:'e.g. Lunch with friends',catLbl:'Category',nnPh:'New category name',dateLbl:'Date',newTx:'New transaction',editTx:'Edit transaction',saveBtn:'Add to ledger',saveEdit:'Save changes',
+showAll:'Show all transactions',showLess:'Show less',intro:'Sign in or sign up to see and record your data. Your data is shown only after you sign in.',settings:'Settings',smsSum:'Fill from a bank SMS',smsPh:'Paste the bank SMS text here',expense:'Expense',income:'Income',amtLbl:'Amount (Toman)',amPh:'e.g. 250,000',descLbl:'Description (optional)',dsPh:'e.g. Lunch with friends',catLbl:'Category',nnPh:'New category name',dateLbl:'Date',newTx:'New transaction',editTx:'Edit transaction',saveBtn:'Add to ledger',saveEdit:'Save changes',
 langH:'Language',appear:'Appearance',thAuto:'Auto',thLight:'Light',thDark:'Dark',thNote:'“Auto” follows your phone’s light/dark setting.',accH:'Account',bkH:'Backup and restore',bkNote:'Copy a backup of all your transactions and keep it somewhere safe. You can restore from it any time.',bkCopy:'Copy backup text',bkShow:'Show backup text',bkRest:'Restore from backup',bkPh:'Paste the backup text here...',bkGo:'Restore (adds to current ledger)',aboutH:'About',ver:'App version',upd:'Update app (keeps your data)',iosNote:'Install on iPhone: in Safari tap Share → Add to Home Screen.',fab:'Add transaction',
 offChk:'Offline mode: checking…',ofReady:'Offline mode: ready ✓',ofWait:'Offline mode: not active yet (open once with internet and try again)',ofNo:'Offline mode: not supported in this browser',
 syncing:'Syncing…',offline:'Offline',offPend:'Offline · {0} unsynced changes',authNeed:'Sign out and back in to sync',pendS:'● {0} unsynced changes',synced:'✓ Synced',
@@ -187,7 +187,7 @@ function g2j(gy,gm,gd){const m=[0,31,59,90,120,151,181,212,243,273,304,334],y2=g
 function j2g(jy,jm,jd){jy+=1595;let d=-355668+365*jy+(jy/33|0)*8+(((jy%33)+3)/4|0)+jd+(jm<7?(jm-1)*31:(jm-7)*30+186),gy=400*(d/146097|0);d%=146097;if(d>36524){gy+=100*(--d/36524|0);d%=36524;if(d>=365)d++}gy+=4*(d/1461|0);d%=1461;if(d>365){gy+=(d-1)/365|0;d=(d-1)%365}let gd=d+1;const a=[0,31,(gy%4==0&&gy%100!=0)||gy%400==0?29:28,31,30,31,30,31,31,30,31,30,31];let gm=0;for(;gm<13;gm++){if(gd<=a[gm])break;gd-=a[gm]}return[gy,gm,gd]}
 const p2=n=>String(n).padStart(2,'0'),j2i=(y,m,d)=>{const g=j2g(y,m,d);return g[0]+'-'+p2(g[1])+'-'+p2(g[2])},i2j=s=>{const[a,b,c]=s.split('-').map(Number);return g2j(a,b,c)};
 const gu=y=>{const g=j2g(y,1,1);return Date.UTC(g[0],g[1]-1,g[2])},dim=(y,m)=>m<7?31:m<12?30:Math.round((gu(y+1)-gu(y))/864e5)-336;
-const N=new Date(),T=g2j(N.getFullYear(),N.getMonth()+1,N.getDate());let cy=T[0],cm=T[1],ty='expense',ed=null;
+const N=new Date(),T=g2j(N.getFullYear(),N.getMonth()+1,N.getDate());let cy=T[0],cm=T[1],ty='expense',ed=null,lall=false;
 /* داده */
 const API='https://ledger-api.sadrasedaghat511.workers.dev',AK='ledger-acc',SK='ledger-s';
 const lg=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},ls=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},ld=k=>{try{localStorage.removeItem(k)}catch(e){}};
@@ -252,7 +252,7 @@ try{const rg=navigator.serviceWorker&&await navigator.serviceWorker.getRegistrat
 try{const r=await fetch('index.html?v='+Date.now(),{cache:'no-store'});if(r.ok){const m=(await r.text()).match(/id="vl">([^<]+)</),c=$('#vl');if(m&&c&&m[1].trim()!=c.textContent.trim())upd=true}}catch(e){}
 const w=700-(Date.now()-t0);if(w>0)await new Promise(x=>setTimeout(x,w));
 if(upd){hardUpdate();await new Promise(x=>setTimeout(x,5000))}}
-addEventListener('touchstart',e=>{y0=A&&!run&&e.touches.length==1&&!document.querySelector('.ov2.on')&&window.scrollY<=0?e.touches[0].clientY:null;dy=0},{passive:true});
+addEventListener('touchstart',e=>{y0=A&&!run&&e.touches.length==1&&!document.querySelector('.ov2.on')&&window.scrollY<=0&&!(e.target.closest&&e.target.closest('.rows.cap')&&e.target.closest('.rows.cap').scrollTop>0)?e.touches[0].clientY:null;dy=0},{passive:true});
 addEventListener('touchmove',e=>{if(y0===null)return;dy=e.touches[0].clientY-y0;anim(false);if(dy>0&&window.scrollY<=0){if(e.cancelable)e.preventDefault();pos(Math.min(dy*.5,84))}else pos(0)},{passive:false});
 addEventListener('touchend',async()=>{if(y0===null)return;const p=Math.min(dy*.5,84);y0=null;anim(true);if(p<50){pos(0);return}
 run=true;el.classList.add('sp');ic0.style.transform='';pos(56);
@@ -274,7 +274,9 @@ const sm=k=>m.filter(t=>t.type==k).reduce((s,t)=>s+t.amount,0),inc=sm('income'),
 const key=cy*12+cm;let car=0;S.transactions.forEach(t=>{const j=i2j(t.date);if(j[0]*12+j[1]<key)car+=t.type=='income'?t.amount:-t.amount});const bal=car+net;
 $('#lb').textContent=MN[cm-1]+' '+pn(cy);
 $('#st').innerHTML=`<div class="hero"><div class="hl">${tr('heroLbl',MN[cm-1],pn(cy))}</div><div class="hn"><span>${fa(bal)}</span><small>${tr('toman')}</small></div>${car?`<div class="hc">${tr('carry',fa(car))}</div>`:''}<div class="hr"><div class="chip"><i class="ci g">${ic(['ArrowDown'],16,'currentColor')}</i><div><small>${tr('income')}</small><b>${fa(inc)}</b></div></div><div class="chip"><i class="ci r">${ic(['ArrowUp'],16,'currentColor')}</i><div><small>${tr('expense')}</small><b>${fa(exp)}</b></div></div></div></div>`;
-$('#ls').innerHTML=m.length?`<div class="rows">${m.map(t=>{const c=col(t.category);return`<div class="r"><div class="tile" style="background:${c}1F;color:${c}">${catIc(t.category,21,'currentColor')}</div><div class="rm"><b>${esc(ds(t))}</b><small>${esc(cn(t.category))} · ${pn(i2j(t.date)[2])} ${MN[cm-1]}</small></div><div class="am ${t.type}">${t.type=='expense'?'−':'+'}${fa(t.amount)}</div><button class="x" data-a="ed" data-id="${esc(t.id)}" aria-label="${tr('edit')}">${ic(['Pencil'],16,'currentColor')}</button><button class="x" data-a="del" data-id="${esc(t.id)}" aria-label="${tr('del')}">${ic(['Trash2'],16,'currentColor')}</button></div>`}).join('')}</div><div class="tt">${car?`<div><span>${tr('carried')}</span><span>${fa(car)} ${tr('toman')}</span></div>`:''}<div><span>${tr('totInc')}</span><span>${fa(inc)} ${tr('toman')}</span></div><div><span>${tr('totExp')}</span><span>${fa(exp)} ${tr('toman')}</span></div><div class="f"><span>${tr('finalBal')}</span><span>${fa(bal)} ${tr('toman')}</span></div></div>`:`<div class="em">${tr('empty')}</div>`;
+const _rs=$('#ls .rows'),_sc=_rs?_rs.scrollTop:0;
+$('#ls').innerHTML=m.length?`<div class="rows${!lall&&m.length>5?' cap':''}">${m.map(t=>{const c=col(t.category);return`<div class="r"><div class="tile" style="background:${c}1F;color:${c}">${catIc(t.category,21,'currentColor')}</div><div class="rm"><b>${esc(ds(t))}</b><small>${esc(cn(t.category))} · ${pn(i2j(t.date)[2])} ${MN[cm-1]}</small></div><div class="am ${t.type}">${t.type=='expense'?'−':'+'}${fa(t.amount)}</div><button class="x" data-a="ed" data-id="${esc(t.id)}" aria-label="${tr('edit')}">${ic(['Pencil'],16,'currentColor')}</button><button class="x" data-a="del" data-id="${esc(t.id)}" aria-label="${tr('del')}">${ic(['Trash2'],16,'currentColor')}</button></div>`}).join('')}</div>${m.length>5?`<button class="la${lall?' up':''}" data-a="la">${tr(lall?'showLess':'showAll')} ${ic(['ChevronDown'],16,'currentColor')}</button>`:''}<div class="tt">${car?`<div><span>${tr('carried')}</span><span>${fa(car)} ${tr('toman')}</span></div>`:''}<div><span>${tr('totInc')}</span><span>${fa(inc)} ${tr('toman')}</span></div><div><span>${tr('totExp')}</span><span>${fa(exp)} ${tr('toman')}</span></div><div class="f"><span>${tr('finalBal')}</span><span>${fa(bal)} ${tr('toman')}</span></div></div>`:`<div class="em">${tr('empty')}</div>`;
+{const _r=$('#ls .rows.cap');if(_r)_r.scrollTop=_sc}
 const cs={};m.filter(t=>t.type=='expense').forEach(t=>cs[t.category]=(cs[t.category]||0)+t.amount);
 const it=Object.entries(cs).sort((a,b)=>b[1]-a[1]).map(([n,v])=>({n,v,c:col(n)}));
 $('#cs').hidden=!it.length;
@@ -325,7 +327,8 @@ $('#dy').addEventListener('change',()=>days());$('#dm').addEventListener('change
 document.addEventListener('click',e=>{
 if(e.target.classList.contains('ov2'))return cl();
 const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;if(!A&&a!='am'&&a!='ao'&&a!='lg')return;
-if(a=='mo'){cm=+b.dataset.m;yc();mark(1);render()}
+if(a=='la'){lall=!lall;render()}
+else if(a=='mo'){cm=+b.dataset.m;yc();mark(1);render()}
 else if(a=='yr'){cy=+b.dataset.y;yc();mark(1);render()}
 else if(a=='yo'){const o=$('#yl').classList.toggle('open');$('#ys').classList.toggle('open',o)}
 else if(a=='co'){const o=$('#clist').hidden;$('#clist').hidden=!o;$('#cbar').classList.toggle('open',o)}
