@@ -137,7 +137,7 @@ textarea{direction:ltr;text-align:left;font-size:12px;resize:vertical}
     <div class="nt" id="bm"></div>
   </div>
   <div class="sec"><h3><i data-i="Info"></i><span data-t="aboutH">x</span></h3>
-    <div class="srow"><span data-t="ver">x</span><b><span id="vl">۳۴</span></b></div>
+    <div class="srow"><span data-t="ver">x</span><b><span id="vl">۳۵</span></b></div>
     <p class="nt" id="of" style="margin:0 0 8px">حالت آفلاین: در حال بررسی…</p>
     <button class="cp" data-a="up" style="margin-top:0" data-t="upd">x</button>
     <p class="nt" style="margin-bottom:0" data-t="iosNote">x</p>
@@ -224,9 +224,10 @@ const srv=g.d?norm(JSON.parse(g.d)):null;if(srv)S=merge(S,srv);if(srv&&sig(S)==s
 const r=await api('PUT','/data',{d:JSON.stringify(S),r:g.r});if(r.s==200)break;if(r.s==0)return'off';if(r.s!=409||i==2)return'fail'}
 if(!again){pend=0;ls(pkey(A.u),0)}S.t=Date.now();ls(dkey(A.u),S);return'ok'}catch(e){return'fail'}}
 async function pull(){const u=A.u,r=await api('GET','/inbox');if(r.s!=200||!A||A.u!=u)return;const done=[];let n=0;
-for(const it of r.items){const x=parseSms(it.body);if(!x.amount||!x.type)continue;done.push(it.id);const id=it.ts+'-sms'+it.id;if(S.deleted[id]||S.transactions.some(t=>t.id==id))continue;
-const c=catList(x.type).includes(it.cat)?it.cat:'متفرقه',w=new Date(it.ts),d=x.date?j2i(x.date[0],x.date[1],x.date[2]):w.getFullYear()+'-'+p2n(w.getMonth()+1)+'-'+p2n(w.getDate());
-S.transactions.push({id,type:x.type,amount:x.amount,description:c,category:c,date:d});n++}
+for(const it of r.items){const x=parseSms(it.body),o=/^t:(income|expense):(.+)$/.exec(it.cat||''),type=o?o[1]:x.type;if(!x.amount||!type)continue;done.push(it.id);const id=it.ts+'-sms'+it.id;if(S.deleted[id]||S.transactions.some(t=>t.id==id))continue;
+if(o&&!catList(type).includes(o[2])){const k='c:'+type+':'+o[2];if(S.deleted[k])S.deleted[k]=-Date.now();if(!(type=='expense'?EC:IN).includes(o[2])&&!S.categories[type].includes(o[2]))S.categories[type].push(o[2])}
+const c=o?o[2]:catList(type).includes(it.cat)?it.cat:'متفرقه',w=new Date(it.ts),d=x.date?j2i(x.date[0],x.date[1],x.date[2]):w.getFullYear()+'-'+p2n(w.getMonth()+1)+'-'+p2n(w.getDate());
+S.transactions.push({id,type,amount:x.amount,description:c,category:c,date:d});n++}
 if(!done.length)return;if(n){ls(dkey(u),S);if(await core()!='ok')return;smsToast(n)}await api('POST','/inbox/ack',{ids:done})}
 function smsToast(n){let u=$('#ud');if(!u){u=document.createElement('div');u.id='ud';document.body.appendChild(u)}u.innerHTML='<span>'+tr('smsIn',pn(n))+'</span>';u.classList.add('on');clearTimeout(undoT);undoT=setTimeout(hideUndo,5000)}
 async function smsKey(renew){const e=$('#sk');if(!e||!A)return;const r=await api(renew?'POST':'GET','/key');e.value=r.s==200?r.k:'';e.placeholder=r.s==200?'':tr('xFail')}
