@@ -10,11 +10,11 @@
 <meta name="apple-mobile-web-app-title" content="dakhl">
 <meta name="theme-color" content="#F3F5F9">
 <script>try{var t=localStorage.getItem("ledger-theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t;if(localStorage.getItem("ledger-lang")=="en"){document.documentElement.lang="en";document.documentElement.dir="ltr"}}catch(e){}</script>
-<style>@font-face{font-family:Vazirmatn;src:url(Vazirmatn.woff2) format('woff2');font-weight:100 900;font-display:swap}#ask{position:fixed;inset:0;z-index:90;background:rgba(10,20,40,.45);display:flex;align-items:flex-end}
-#ask .bx{width:100%;max-height:88vh;overflow:auto;background:var(--bg);border-radius:28px 28px 0 0;padding:14px 18px calc(18px + env(safe-area-inset-bottom));text-align:center}
-#ask .a{font-size:30px;font-weight:800}#ask .m{margin:4px 0;opacity:.6}#ask .g{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 0}
-#ask button{font:inherit;border:0;border-radius:999px;padding:13px 8px;color:inherit;background:rgba(127,150,200,.14);box-shadow:0 6px 16px rgba(40,80,150,.13)}
-#ask button.on{background:var(--pr);color:#fff}#ask button.p{color:var(--pr)}#ask button.x{background:none;box-shadow:none;opacity:.6}#ask button.wd{width:100%}#ask input{margin:10px 0}
+<style>@font-face{font-family:Vazirmatn;src:url(Vazirmatn.woff2) format('woff2');font-weight:100 900;font-display:swap}#ask{position:fixed;inset:0;z-index:40;background:var(--bg);overflow:auto;padding:calc(16px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom))}
+#ask button,#pbar{font:inherit;border:0;border-radius:999px;color:inherit;background:rgba(127,150,200,.14);box-shadow:0 6px 16px rgba(40,80,150,.13)}
+#ask .hh{display:flex;justify-content:space-between;align-items:center;font-size:19px}#ask .lt{font-size:14px;padding:8px 16px}#ask .m{opacity:.6;margin:16px 4px 4px}
+#ask .rw{display:flex;gap:8px;margin-top:10px}#ask .go2{flex:1;display:flex;justify-content:space-between;padding:15px 20px}#ask .del2{width:50px;opacity:.6}
+#pbar{display:block;width:100%;padding:12px;margin-bottom:12px;color:var(--pr);font-weight:700}#pbar[hidden]{display:none}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -143,7 +143,7 @@ textarea{direction:ltr;text-align:left;font-size:12px;resize:vertical}
     <div class="nt" id="bm"></div>
   </div>
   <div class="sec"><h3><i data-i="Info"></i><span data-t="aboutH">x</span></h3>
-    <div class="srow"><span data-t="ver">x</span><b><span id="vl">۳۶</span></b></div>
+    <div class="srow"><span data-t="ver">x</span><b><span id="vl">۳۷</span></b></div>
     <p class="nt" id="of" style="margin:0 0 8px">حالت آفلاین: در حال بررسی…</p>
     <button class="cp" data-a="up" style="margin-top:0" data-t="upd">x</button>
     <p class="nt" style="margin-bottom:0" data-t="iosNote">x</p>
@@ -171,6 +171,7 @@ const CAT_EN={'خوراک و رستوران':'Food & dining','حمل‌ونقل'
 const cn=n=>LG=='en'&&CAT_EN[n]||n,ds=t=>t.description==t.category?cn(t.category):t.description;
 const TX={fa:{
 appName:'dakhl',
+pbar:'{0} تراکنش ثبت‌نشده',pTitle:'ثبت‌نشده‌ها ({0})',pDel:'این مورد ثبت نشود؟',
 nfOn:'فعال‌کردن اعلان دخل',nfOk:'اعلان فعال است ✓',nfNo:'اعلان اجازه داده نشد یا پشتیبانی نمی‌شود. اپ را از صفحهٔ اصلی باز کن.',askNew:'تراکنش جدید',askExp:'هزینه',askInc:'درآمد',askLater:'بعداً',askSkip:'ثبت نشود',askSure:'مطمئنی؟ دوباره بزن',askAdd:'+ دستهٔ جدید',askName:'نام دسته',
 smsIn:'{0} تراکنش از پیامک ثبت شد',auH:'ثبت خودکار پیامک',auNote:'با شورتکات آیفون، پیامک بانک خودکار ثبت می‌شود. کلید شخصی را به کسی نده.',auShow:'کلید و آدرس',auCopyK:'کپی کلید',auCopyU:'کپی آدرس',auNew:'ساخت کلید جدید',auAsk:'کلید قبلی از کار می‌افتد. ادامه؟',
 deleted:'حذف شد',undo:'بازگردانی',smsMulti:'{0} پیامک پیدا شد.{1}',smsSkip:' ({0} مورد ناقص ردشد)',smsAll:'ثبت همه ({0})',smsAllNote:'همه با دسته‌ی «متفرقه» ثبت می‌شن؛ بعداً با مداد دسته رو عوض کن.',xCsv:'خروجی CSV (اکسل)',xJson:'خروجی JSON (فایل)',xDone:'فایل آماده شد.',xFail:'ساخت فایل ممکن نشد.',
@@ -187,6 +188,7 @@ smsNoAmt:'مبلغ رو پیدا نکردم؛ دستی وارد کن.',smsTypeUn
 copied:'کپی شد.',selected:'متن انتخاب شد؛ دستی کپی کن.',restored:'بازیابی انجام شد.',badFmt:'فرمت متن پشتیبان درست نیست.'},
 en:{
 appName:'dakhl',
+pbar:'{0} unrecorded transactions',pTitle:'Unrecorded ({0})',pDel:'Discard this one?',
 nfOn:'Enable dakhl notifications',nfOk:'Notifications are on ✓',nfNo:'Notifications were not allowed or are unsupported. Open the app from the Home Screen.',askNew:'New transaction',askExp:'Expense',askInc:'Income',askLater:'Later',askSkip:'Discard',askSure:'Sure? Tap again',askAdd:'+ New category',askName:'Category name',
 smsIn:'{0} transactions added from SMS',auH:'Automatic SMS entry',auNote:'An iPhone shortcut records bank SMS automatically. Keep your key private.',auShow:'Key and address',auCopyK:'Copy key',auCopyU:'Copy address',auNew:'New key',auAsk:'The old key will stop working. Continue?',
 deleted:'Deleted',undo:'Undo',smsMulti:'{0} messages found.{1}',smsSkip:' ({0} incomplete skipped)',smsAll:'Add all ({0})',smsAllNote:'All are added under "Misc"; change the category later with the pencil.',xCsv:'Export CSV (Excel)',xJson:'Export JSON (file)',xDone:'File ready.',xFail:'Could not create the file.',
@@ -231,17 +233,22 @@ if(g.s==0)return'off';if(g.s!=200)return'fail';
 const srv=g.d?norm(JSON.parse(g.d)):null;if(srv)S=merge(S,srv);if(srv&&sig(S)==sig(srv))break;
 const r=await api('PUT','/data',{d:JSON.stringify(S),r:g.r});if(r.s==200)break;if(r.s==0)return'off';if(r.s!=409||i==2)return'fail'}
 if(!again){pend=0;ls(pkey(A.u),0)}S.t=Date.now();ls(dkey(A.u),S);return'ok'}catch(e){return'fail'}}
-const picked={},later={};let nfKey='',nfTried=false;
-function showAsk(q){const old=$('#ask');if(!q){if(old)old.remove();return}if(old&&old.dataset.id==q.id)return;if(old)old.remove();
-const w=document.createElement('div');w.id='ask';w.dataset.id=q.id;document.body.appendChild(w);let type=q.type,add=false,sure=false;
+const picked={};let inb=[],cur=null,inbHide=false;
+const smsIso=(x,ts)=>{const w=new Date(ts);return x.date?j2i(x.date[0],x.date[1],x.date[2]):w.getFullYear()+'-'+p2n(w.getMonth()+1)+'-'+p2n(w.getDate())};
+const smsTime=(body,ts)=>{const m=nd(body).match(/(\d{1,2}):(\d{2})/),w=new Date(ts);return m?p2n(+m[1])+':'+m[2]:p2n(w.getHours())+':'+p2n(w.getMinutes())};
+function drawPend(){let bar=$('#pbar');if(!bar){bar=document.createElement('button');bar.id='pbar';bar.onclick=()=>{inbHide=false;drawPend()};$('#st').before(bar)}
+bar.hidden=!inb.length;bar.textContent=tr('pbar',pn(inb.length));
+let w=$('#ask');if(!inb.length||inbHide||cur||document.querySelector('.ov2.on')){if(w)w.remove();return}
+const top=w?w.scrollTop:0;if(!w){w=document.createElement('div');w.id='ask';document.body.appendChild(w)}w.textContent='';
 const el=(tag,cls,txt,par)=>{const e=document.createElement(tag);e.className=cls;e.textContent=txt;par.appendChild(e);return e};
-const close=v=>{if(v)picked[q.id]=v;else later[q.id]=1;w.remove();sync()};
-const draw=()=>{w.textContent='';const b=el('div','bx','',w);el('p','m',tr('askNew'),b);el('div','a',fa(q.amount),b);
-let g=el('div','g','',b);[['expense','askExp'],['income','askInc']].forEach(t=>el('button',type==t[0]?'on':'',tr(t[1]),g).onclick=()=>{type=t[0];draw()});
-g=el('div','g','',b);catList(type).forEach(c=>el('button','',cn(c),g).onclick=()=>close('t:'+type+':'+c));
-el('button','p',tr('askAdd'),g).onclick=()=>{add=!add;draw()};
-if(add){const i=el('input','','',b);i.placeholder=tr('askName');i.maxLength=40;el('button','on wd','✓',b).onclick=()=>{const v=i.value.trim();if(v)close('t:'+type+':'+v)};i.focus()}
-g=el('div','g','',b);el('button','x',tr('askLater'),g).onclick=()=>close();el('button','x',tr(sure?'askSure':'askSkip'),g).onclick=()=>{if(sure)return close('skip');sure=true;draw()}};draw()}
+const hd=el('div','hh','',w);el('b','',tr('pTitle',pn(inb.length)),hd);el('button','lt',tr('askLater'),hd).onclick=()=>{inbHide=true;drawPend()};
+let day='';inb.forEach(q=>{if(q.date!=day){day=q.date;const j=i2j(day);el('p','m',pn(j[2])+' '+MN[j[1]-1],w)}
+const row=el('div','rw','',w),b=el('button','go2','',row);el('span','',pn(q.time),b);el('b',q.type||'',q.amount?(q.type=='income'?'+':'−')+fa(q.amount):'؟',b);b.onclick=()=>fillPend(q);
+el('button','del2','×',row).onclick=()=>{if(!confirm(tr('pDel')))return;picked[q.id]='skip';inb=inb.filter(x=>x!==q);drawPend();sync()}});w.scrollTop=top}
+function fillPend(q){openF();cur=q;if(q.type&&q.type!='expense'){ty=q.type;document.querySelectorAll('#sh .tg button').forEach(x=>x.classList.toggle('on',x.dataset.v==ty));ccl();fillCat()}
+$('#am').value=q.amount?fa(q.amount):'';const j=i2j(q.date);if(![...$('#dy').options].some(o=>+o.value==j[0]))$('#dy').insertAdjacentHTML('beforeend','<option value="'+j[0]+'">'+pn(j[0])+'</option>');
+$('#dy').value=j[0];$('#dm').value=j[1];$('#dm').dispatchEvent(new Event('change',{bubbles:true}));$('#dd').value=j[2];const a=$('#ask');if(a)a.remove()}
+let nfKey='',nfTried=false;
 const nfCan=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
 function nfUi(on){const b=$('#nfb');if(b)b.textContent=tr(on?'nfOk':'nfOn')}
 async function nfSync(){if(!A||!nfCan())return;if(!nfKey){const r=await api('GET','/push');if(r.s!=200)return;nfKey=r.k}
@@ -251,14 +258,16 @@ if(!s)s=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerK
 const r=await api('POST','/push',{e:s.endpoint});nfUi(r.s==200)}
 async function nfAsk(){const m=$('#nfm');m.textContent='';try{if(!nfCan()||await Notification.requestPermission()!='granted')throw 0;await nfSync()}catch(e){m.textContent=tr('nfNo')}}
 document.addEventListener('click',e=>{if(e.target.closest('[data-a=nf]'))nfAsk()});
-document.addEventListener('visibilitychange',()=>{if(document.hidden)for(const k in later)delete later[k]});
-if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{if(e.data=='sms'){for(const k in later)delete later[k];sync()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)inbHide=false});
+if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{if(e.data=='sms'){inbHide=false;drawPend();sync()}});
 async function pull(){const u=A.u,r=await api('GET','/inbox');if(r.s!=200||!A||A.u!=u)return;const done=[],ask=[];let n=0;
-for(const it of r.items){const p=picked[it.id];if(p=='skip'){done.push(it.id);continue}if(p)it.cat=p;const x=parseSms(it.body),o=/^t:(income|expense):(.+)$/.exec(it.cat||''),type=o?o[1]:x.type;if(!x.amount||!type)continue;if(!it.cat){if(!later[it.id])ask.push({id:it.id,amount:x.amount,type});continue}done.push(it.id);const id=it.ts+'-sms'+it.id;if(S.deleted[id]||S.transactions.some(t=>t.id==id))continue;
+for(const it of r.items){const id=it.ts+'-sms'+it.id;if(picked[it.id]=='skip'||S.deleted[id]||S.transactions.some(t=>t.id==id)){done.push(it.id);continue}
+const x=parseSms(it.body),o=/^t:(income|expense):(.+)$/.exec(it.cat||''),type=o?o[1]:x.type;
+if(!it.cat||!x.amount||!type){ask.push({id:it.id,txid:id,amount:x.amount,type,date:smsIso(x,it.ts),time:smsTime(it.body,it.ts)});continue}done.push(it.id);
 if(o&&!catList(type).includes(o[2])){const k='c:'+type+':'+o[2];if(S.deleted[k])S.deleted[k]=-Date.now();if(!(type=='expense'?EC:IN).includes(o[2])&&!S.categories[type].includes(o[2]))S.categories[type].push(o[2])}
-const c=o?o[2]:catList(type).includes(it.cat)?it.cat:'متفرقه',w=new Date(it.ts),d=x.date?j2i(x.date[0],x.date[1],x.date[2]):w.getFullYear()+'-'+p2n(w.getMonth()+1)+'-'+p2n(w.getDate());
-S.transactions.push({id,type,amount:x.amount,description:c,category:c,date:d});n++}
-showAsk(ask[0]);if(!done.length)return;if(n){ls(dkey(u),S);if(await core()!='ok')return;smsToast(n)}await api('POST','/inbox/ack',{ids:done})}
+const c=o?o[2]:catList(type).includes(it.cat)?it.cat:'متفرقه';
+S.transactions.push({id,type,amount:x.amount,description:c,category:c,date:smsIso(x,it.ts)});n++}
+inb=ask.sort((p,q)=>(p.date+p.time).localeCompare(q.date+q.time)||p.id-q.id);drawPend();if(!done.length)return;if(n){ls(dkey(u),S);if(await core()!='ok')return;smsToast(n)}await api('POST','/inbox/ack',{ids:done})}
 function smsToast(n){let u=$('#ud');if(!u){u=document.createElement('div');u.id='ud';document.body.appendChild(u)}u.innerHTML='<span>'+tr('smsIn',pn(n))+'</span>';u.classList.add('on');clearTimeout(undoT);undoT=setTimeout(hideUndo,5000)}
 async function smsKey(renew){const e=$('#sk');if(!e||!A)return;nfSync().catch(()=>{});const r=await api(renew?'POST':'GET','/key');e.value=r.s==200?r.k:'';e.placeholder=r.s==200?'':tr('xFail')}
 async function sync(){if(!A)return;if(busy){again=true;return}busy=true;again=false;stat='';setStat();const r=await core();if(r=='ok'){try{await pull()}catch(e){}if(!nfTried){nfTried=true;nfSync().catch(()=>{nfTried=false})}}busy=false;stat=r=='ok'?'':r;render();setStat();acView();if(again&&A&&r!='off'){again=false;setTimeout(sync,0)}}
@@ -266,7 +275,7 @@ function setStat(){const e=$('#sb');if(!e)return;if(!A){e.hidden=true;return}e.h
 if(busy){t=tr('syncing');c='sy'}else if(navigator.onLine===false||stat=='off'){t=pend?tr('offPend',pn(pend)):tr('offline');c='of'}else if(stat=='auth'){t=tr('authNeed');c='pd'}else if(pend){t=tr('pendS',pn(pend));c='pd'}else{t=tr('synced');c='ok'}
 e.textContent=t;e.className='sb '+c}
 async function dk(u,p){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveBits']),b=await crypto.subtle.deriveBits({name:'PBKDF2',salt:new TextEncoder().encode('ledger.v1:'+u),iterations:150000,hash:'SHA-256'},k,256);return hex(b)}
-function acView(){document.body.classList.toggle('locked',!A);const v=A?$('#acv'):$('#gv');if(!v)return;
+function acView(){document.body.classList.toggle('locked',!A);if(!A&&inb.length){inb=[];cur=null;drawPend()}const v=A?$('#acv'):$('#gv');if(!v)return;
 if(A){v.innerHTML=`<div class="who"><div class="av">${esc((A.u[0]||'?').toUpperCase())}</div><div class="wm"><small>${tr('accH')}</small><b dir="ltr">${esc(A.u)}</b></div></div><label class="srow"><span>${tr('keepMe')}</span><span class="tgl"><input type="checkbox" data-a="kp" ${A.keep===false?'':'checked'}></span></label>`;return}
 cl();v.innerHTML=`<div class="tg"><button class="${amode=='login'?'on pri':''}" data-a="am" data-v="login">${tr('login')}</button><button class="${amode=='signup'?'on pri':''}" data-a="am" data-v="signup">${tr('signup')}</button></div><div class="fl"><label>${tr('userLbl')}</label><input id="au" dir="ltr" autocapitalize="none" autocomplete="username" value="${esc(av)}"></div><div class="fl"><label>${tr('passLbl')}</label><input id="ap" type="password" dir="ltr" autocomplete="${amode=='login'?'current-password':'new-password'}"></div>${amode=='signup'?'<div class="fl"><label>'+tr('inviteLbl')+'</label><input id="ai" dir="ltr" autocapitalize="none"></div>':''}<label class="ck"><input type="checkbox" id="ak" ${lg('ledger-keep')===false?'':'checked'}><span>${tr('keepMe')}</span></label><p class="nt" style="margin:0 0 6px">${tr('keepNote')}</p><div class="er" id="ae">${esc(smsg)}</div><button class="go" data-a="ao">${amode=='login'?tr('login'):tr('mkAcc')}</button><p class="nt">${tr('noRecover')}</p>`}
 function startSession(u,keep,t,k){curK=k;openUser(u,keep,t);try{localStorage.setItem('ledger-last',u)}catch(e){}
@@ -360,14 +369,14 @@ function fillCat(v){$('#ct').innerHTML=opts().map(c=>`<option value="${esc(c)}">
 const ccl=()=>{$('#clist').hidden=true;$('#cbar').classList.remove('open')};
 function cbl(){const sel=$('#ct'),o=sel.options[sel.selectedIndex],cur=sel.value;$('#cbl').textContent=o?o.textContent:'';$('#clist').innerHTML=opts().map(c=>`<div class="cit${c==cur?' on':''}"><button type="button" data-a="pk" data-n="${esc(c)}"><span>${esc(cn(c))}</span>${c==cur?ic(['Check'],15,'currentColor'):''}</button><button type="button" class="cx" data-a="dc" data-n="${esc(c)}" aria-label="${tr('del')}">${ic(['X'],15,'currentColor')}</button></div>`).join('')+`<button type="button" class="cnw" data-a="nc">${ic(['Plus'],15,'currentColor')}<span>${tr('newCat')}</span></button>`}
 function days(v){const o=v||+$('#dd').value||1,n=dim(+$('#dy').value,+$('#dm').value);$('#dd').innerHTML=Array.from({length:n},(_,i)=>`<option value="${i+1}">${pn(i+1)}</option>`).join('');$('#dd').value=Math.min(o,n)}
-function openF(t){ed=t?t.id:null;const j=t?i2j(t.date):T;ty=t?t.type:'expense';document.querySelectorAll('#sh .tg button').forEach(x=>x.classList.toggle('on',x.dataset.v==ty));$('#am').value=t?fa(t.amount):'';$('#ds').value=t&&t.description!=t.category?t.description:'';$('#r2').hidden=true;fillCat();
+function openF(t){cur=null;ed=t?t.id:null;const j=t?i2j(t.date):T;ty=t?t.type:'expense';document.querySelectorAll('#sh .tg button').forEach(x=>x.classList.toggle('on',x.dataset.v==ty));$('#am').value=t?fa(t.amount):'';$('#ds').value=t&&t.description!=t.category?t.description:'';$('#r2').hidden=true;fillCat();
 if(t){if(![...$('#ct').options].some(o=>o.value==t.category))$('#ct').insertAdjacentHTML('beforeend','<option value="'+esc(t.category)+'">'+esc(cn(t.category))+'</option>');$('#ct').value=t.category}cbl();ccl();
 const y0=Math.min(T[0]-10,j[0]),y1=Math.max(T[0]+1,j[0]);
 $('#dy').innerHTML=Array.from({length:y1-y0+1},(_,i)=>y0+i).map(y=>`<option value="${y}">${pn(y)}</option>`).join('');$('#dm').innerHTML=MN.map((m,i)=>`<option value="${i+1}">${m}</option>`).join('');$('#dy').value=j[0];$('#dm').value=j[1];days(j[2]);
 $('#smd').hidden=!!t;$('#smd').open=false;$('#sms').value='';$('#smm').textContent='';$('#shh').textContent=t?tr('editTx'):tr('newTx');$('#svb').textContent=t?tr('saveEdit'):tr('saveBtn');$('#sh').classList.add('on')}
-const cl=()=>{cv=null;cvBack=null;ed=null;document.querySelectorAll('.ov2').forEach(o=>o.classList.remove('on'))};
+const cl=()=>{cv=null;cvBack=null;ed=null;document.querySelectorAll('.ov2').forEach(o=>o.classList.remove('on'));if(cur){cur=null;drawPend()}};
 function submit(){const am=+nd($('#am').value).replace(/\D/g,'');if(!am){$('#am').focus();return}const c=$('#ct').value,y=+$('#dy').value,m=+$('#dm').value,d=+$('#dd').value;
-const o={type:ty,amount:am,description:$('#ds').value.trim()||c,category:c,date:j2i(y,m,d)},et=ed&&S.transactions.find(x=>x.id==ed);if(et){Object.assign(et,o);et.u=Date.now()}else S.transactions.push(Object.assign({id:Date.now()+'-'+Math.random().toString(36).slice(2,8)},o));save();cy=y;cm=m;mark(1);const bk=cvBack;cl();if(bk){cv=bk;$('#cvw').classList.add('on')}render()}
+const o={type:ty,amount:am,description:$('#ds').value.trim()||c,category:c,date:j2i(y,m,d)},et=ed&&S.transactions.find(x=>x.id==ed);if(et){Object.assign(et,o);et.u=Date.now()}else S.transactions.push(Object.assign({id:cur?cur.txid:Date.now()+'-'+Math.random().toString(36).slice(2,8)},o));const q=cur;cur=null;if(q){picked[q.id]='skip';inb=inb.filter(x=>x.id!=q.id)}save();cy=y;cm=m;mark(1);const bk=cvBack;cl();if(bk){cv=bk;$('#cvw').classList.add('on')}render();if(q){drawPend();sync()}}
 $('#ak').addEventListener('toggle',()=>{if($('#ak').open)smsKey()});
 $('#am').addEventListener('input',e=>{const r=nd(e.target.value).replace(/\D/g,'');e.target.value=r?fa(Number(r)):''});
 function parseSms(raw){const t=nd(raw).replace(/ي/g,'ی').replace(/ك/g,'ک');let type=null;
