@@ -69,7 +69,7 @@ textarea{direction:ltr;text-align:left;font-size:12px;resize:vertical}
 .go,.cp{width:100%;padding:14px;border-radius:14px;border:0;background:var(--pr);color:#fff;font-weight:700;font-size:15px;margin-top:6px}
 .cp{background:var(--in);color:var(--ink);border:1.5px solid var(--ln);margin-top:8px;font-size:13px;padding:10px}
 .ib.on{background:var(--pr);color:#fff}.tg .on.pri{background:var(--pr);color:#fff}.er{color:var(--c2);font-size:13px;margin:4px 0 8px;min-height:20px}
-#gate{display:none}.locked #gate{display:flex;align-items:center;justify-content:center;min-height:75vh}.locked .w,.locked .fab{display:none}.gw{width:100%;max-width:400px;background:var(--cd);border-radius:24px;box-shadow:var(--sh);padding:24px 20px}.gw h1{font-size:22px;margin:0 0 6px}
+#gate{display:none}.locked #gate{display:flex;align-items:center;justify-content:center;min-height:75vh}.locked .w,.locked .fab{display:none}.gw{width:100%;max-width:400px;background:var(--cd);border-radius:24px;box-shadow:var(--sh);padding:24px 20px}.gw h1{font-size:22px;margin:0 0 6px}h1.nm{font-family:Futura,"Century Gothic","Trebuchet MS",sans-serif;font-weight:700}
 .ck{display:flex;align-items:center;gap:8px;margin:4px 0 8px;font-size:13.5px}.ck input{width:20px;height:20px;padding:0;flex:none;accent-color:var(--pr)}
 .sb{display:inline-block;font-size:12px;margin-top:2px;padding:2px 10px;border-radius:999px;background:var(--bg);color:var(--mu)}.sb.ok{color:var(--md)}.sb.pd{background:rgba(229,160,59,.18);color:#B7791F}.sb.of{background:var(--ln)}.sb.sy{color:var(--pr)}
 .cr[data-a]{cursor:pointer;border-radius:10px;padding:5px 6px;margin:0 -6px 5px}.cr[data-a]:active{background:var(--bg)}.cr[data-a] .t b::after{content:"‹";margin-inline-start:8px;color:var(--mu);font-weight:400}
@@ -93,9 +93,9 @@ textarea{direction:ltr;text-align:left;font-size:12px;resize:vertical}
 </style>
 </head>
 <body class="locked">
-<div id="gate"><div class="gw"><div class="sg" style="margin:0 0 18px"><button data-a="lg" data-v="fa">فارسی</button><button data-a="lg" data-v="en">English</button></div><h1 data-t="appName">دخل</h1><p class="nt" data-t="intro"></p><div id="gv"></div></div></div>
+<div id="gate"><div class="gw"><div class="sg" style="margin:0 0 18px"><button data-a="lg" data-v="fa">فارسی</button><button data-a="lg" data-v="en">English</button></div><h1 class="nm" data-t="appName">dakhl</h1><p class="nt" data-t="intro"></p><div id="gv"></div></div></div>
 <div class="w">
-  <div class="hd"><div style="flex:1;min-width:0"><h1 data-t="appName">دخل</h1><span id="sb" class="sb" hidden></span></div><button class="ib" id="acb" data-a="acct" aria-label="تنظیمات"></button></div>
+  <div class="hd"><div style="flex:1;min-width:0"><h1 class="nm" data-t="appName">dakhl</h1><span id="sb" class="sb" hidden></span></div><button class="ib" id="acb" data-a="acct" aria-label="تنظیمات"></button></div>
   <div class="mn"><div class="lb" id="lb"></div><div class="ps" id="ps"></div><i class="dv"></i><div id="ys"></div><div id="yl"></div></div>
   <div class="st" id="st"></div>
   <div class="card" id="ls"></div>
@@ -122,6 +122,12 @@ textarea{direction:ltr;text-align:left;font-size:12px;resize:vertical}
   <div class="sec" id="acv"></div>
   <div class="sec"><h3><i data-i="Globe"></i><span data-t="langH">x</span></h3><div class="sg"><button data-a="lg" data-v="fa">فارسی</button><button data-a="lg" data-v="en">English</button></div>
     <h3 class="h2"><i data-i="Palette"></i><span data-t="appear">x</span></h3><div class="sg"><button data-a="th" data-v="auto" data-t="thAuto">x</button><button data-a="th" data-v="light" data-t="thLight">x</button><button data-a="th" data-v="dark" data-t="thDark">x</button></div><p class="nt" style="margin:0" data-t="thNote">x</p></div>
+  <div class="sec"><h3><i data-i="Save"></i><span data-t="auH">x</span></h3>
+    <p class="nt" style="margin-top:0" data-t="auNote">x</p>
+    <details id="ak"><summary data-t="auShow">x</summary>
+      <input id="sk" readonly dir="ltr"><button class="cp" data-a="sk" data-t="auCopyK">x</button>
+      <button class="cp" data-a="su" data-t="auCopyU">x</button><button class="cp" data-a="sn" data-t="auNew">x</button></details>
+  </div>
   <div class="sec"><h3><i data-i="Save"></i><span data-t="bkH">x</span></h3>
     <p class="nt" style="margin-top:0" data-t="bkNote">x</p>
     <button class="cp" data-a="cp" style="margin-top:0" data-t="bkCopy">x</button>
@@ -131,7 +137,7 @@ textarea{direction:ltr;text-align:left;font-size:12px;resize:vertical}
     <div class="nt" id="bm"></div>
   </div>
   <div class="sec"><h3><i data-i="Info"></i><span data-t="aboutH">x</span></h3>
-    <div class="srow"><span data-t="ver">x</span><b><span id="vl">۳۲</span></b></div>
+    <div class="srow"><span data-t="ver">x</span><b><span id="vl">۳۴</span></b></div>
     <p class="nt" id="of" style="margin:0 0 8px">حالت آفلاین: در حال بررسی…</p>
     <button class="cp" data-a="up" style="margin-top:0" data-t="upd">x</button>
     <p class="nt" style="margin-bottom:0" data-t="iosNote">x</p>
@@ -158,7 +164,8 @@ const catIc=(n,s,c,x)=>ic(IM[n]||['Tag'],s,c,x);
 const CAT_EN={'خوراک و رستوران':'Food & dining','حمل‌ونقل':'Transport','مسکن و اجاره':'Housing & rent','قبوض و شارژ':'Bills & utilities','خرید و پوشاک':'Shopping & clothes','درمان و سلامت':'Health','تفریح و سرگرمی':'Entertainment','آموزش':'Education','متفرقه':'Other','حقوق':'Salary','کسب‌وکار':'Business','سرمایه‌گذاری':'Investments','هدیه':'Gifts'};
 const cn=n=>LG=='en'&&CAT_EN[n]||n,ds=t=>t.description==t.category?cn(t.category):t.description;
 const TX={fa:{
-appName:'دخل',
+appName:'dakhl',
+smsIn:'{0} تراکنش از پیامک ثبت شد',auH:'ثبت خودکار پیامک',auNote:'با شورتکات آیفون، پیامک بانک خودکار ثبت می‌شود. کلید شخصی را به کسی نده.',auShow:'کلید و آدرس',auCopyK:'کپی کلید',auCopyU:'کپی آدرس',auNew:'ساخت کلید جدید',auAsk:'کلید قبلی از کار می‌افتد. ادامه؟',
 deleted:'حذف شد',undo:'بازگردانی',smsMulti:'{0} پیامک پیدا شد.{1}',smsSkip:' ({0} مورد ناقص ردشد)',smsAll:'ثبت همه ({0})',smsAllNote:'همه با دسته‌ی «متفرقه» ثبت می‌شن؛ بعداً با مداد دسته رو عوض کن.',xCsv:'خروجی CSV (اکسل)',xJson:'خروجی JSON (فایل)',xDone:'فایل آماده شد.',xFail:'ساخت فایل ممکن نشد.',
 showAll:'نمایش همه تراکنش‌ها',showLess:'نمایش کمتر',intro:'برای دیدن و ثبت داده‌هات وارد شو یا ثبت‌نام کن. داده‌ها فقط بعد از ورود نمایش داده می‌شن.',settings:'تنظیمات',smsSum:'پر کردن از پیامک بانک',smsPh:'متن پیامک بانک رو اینجا بچسبون (چند پیامک؟ بینشون یه خط خالی بذار)',expense:'خرج',income:'درآمد',amtLbl:'مبلغ (تومان)',amPh:'مثلاً ۲۵۰٬۰۰۰',descLbl:'توضیحات (اختیاری)',dsPh:'مثلاً ناهار با دوستان',catLbl:'دسته‌بندی',nnPh:'نام دسته جدید',dateLbl:'تاریخ',newTx:'تراکنش جدید',editTx:'ویرایش تراکنش',saveBtn:'ثبت در دفتر',saveEdit:'ذخیره تغییرات',
 langH:'زبان',appear:'ظاهر اپ',thAuto:'خودکار',thLight:'روز',thDark:'شب',thNote:'«خودکار» از حالت روز/شب خود گوشی پیروی می‌کنه.',accH:'حساب کاربری',bkH:'پشتیبان‌گیری و بازیابی',bkNote:'یه نسخه از همه‌ی تراکنش‌هات رو کپی کن و یه جای امن نگه دار. هر وقت لازم شد از همون برمی‌گردونی.',bkCopy:'کپی متن پشتیبان',bkShow:'نمایش متن پشتیبان',bkRest:'بازیابی از پشتیبان',bkPh:'متن پشتیبان رو اینجا جای‌گذاری کن...',bkGo:'بازیابی (اضافه به دفتر فعلی)',aboutH:'درباره‌ی اپ',ver:'نسخه‌ی اپ',upd:'به‌روزرسانی اپ (بدون حذف داده‌ها)',iosNote:'نصب روی آیفون: در Safari دکمه Share ← Add to Home Screen.',fab:'افزودن تراکنش',
@@ -173,6 +180,7 @@ smsNoAmt:'مبلغ رو پیدا نکردم؛ دستی وارد کن.',smsTypeUn
 copied:'کپی شد.',selected:'متن انتخاب شد؛ دستی کپی کن.',restored:'بازیابی انجام شد.',badFmt:'فرمت متن پشتیبان درست نیست.'},
 en:{
 appName:'dakhl',
+smsIn:'{0} transactions added from SMS',auH:'Automatic SMS entry',auNote:'An iPhone shortcut records bank SMS automatically. Keep your key private.',auShow:'Key and address',auCopyK:'Copy key',auCopyU:'Copy address',auNew:'New key',auAsk:'The old key will stop working. Continue?',
 deleted:'Deleted',undo:'Undo',smsMulti:'{0} messages found.{1}',smsSkip:' ({0} incomplete skipped)',smsAll:'Add all ({0})',smsAllNote:'All are added under "Misc"; change the category later with the pencil.',xCsv:'Export CSV (Excel)',xJson:'Export JSON (file)',xDone:'File ready.',xFail:'Could not create the file.',
 showAll:'Show all transactions',showLess:'Show less',intro:'Sign in or sign up to see and record your data. Your data is shown only after you sign in.',settings:'Settings',smsSum:'Fill from a bank SMS',smsPh:'Paste the bank SMS text here (several? separate with a blank line)',expense:'Expense',income:'Income',amtLbl:'Amount (Toman)',amPh:'e.g. 250,000',descLbl:'Description (optional)',dsPh:'e.g. Lunch with friends',catLbl:'Category',nnPh:'New category name',dateLbl:'Date',newTx:'New transaction',editTx:'Edit transaction',saveBtn:'Add to ledger',saveEdit:'Save changes',
 langH:'Language',appear:'Appearance',thAuto:'Auto',thLight:'Light',thDark:'Dark',thNote:'“Auto” follows your phone’s light/dark setting.',accH:'Account',bkH:'Backup and restore',bkNote:'Copy a backup of all your transactions and keep it somewhere safe. You can restore from it any time.',bkCopy:'Copy backup text',bkShow:'Show backup text',bkRest:'Restore from backup',bkPh:'Paste the backup text here...',bkGo:'Restore (adds to current ledger)',aboutH:'About',ver:'App version',upd:'Update app (keeps your data)',iosNote:'Install on iPhone: in Safari tap Share → Add to Home Screen.',fab:'Add transaction',
@@ -215,7 +223,14 @@ if(g.s==0)return'off';if(g.s!=200)return'fail';
 const srv=g.d?norm(JSON.parse(g.d)):null;if(srv)S=merge(S,srv);if(srv&&sig(S)==sig(srv))break;
 const r=await api('PUT','/data',{d:JSON.stringify(S),r:g.r});if(r.s==200)break;if(r.s==0)return'off';if(r.s!=409||i==2)return'fail'}
 if(!again){pend=0;ls(pkey(A.u),0)}S.t=Date.now();ls(dkey(A.u),S);return'ok'}catch(e){return'fail'}}
-async function sync(){if(!A)return;if(busy){again=true;return}busy=true;again=false;stat='';setStat();const r=await core();busy=false;stat=r=='ok'?'':r;render();setStat();acView();if(again&&A&&r!='off'){again=false;setTimeout(sync,0)}}
+async function pull(){const u=A.u,r=await api('GET','/inbox');if(r.s!=200||!A||A.u!=u)return;const done=[];let n=0;
+for(const it of r.items){const x=parseSms(it.body);if(!x.amount||!x.type)continue;done.push(it.id);const id=it.ts+'-sms'+it.id;if(S.deleted[id]||S.transactions.some(t=>t.id==id))continue;
+const c=catList(x.type).includes(it.cat)?it.cat:'متفرقه',w=new Date(it.ts),d=x.date?j2i(x.date[0],x.date[1],x.date[2]):w.getFullYear()+'-'+p2n(w.getMonth()+1)+'-'+p2n(w.getDate());
+S.transactions.push({id,type:x.type,amount:x.amount,description:c,category:c,date:d});n++}
+if(!done.length)return;if(n){ls(dkey(u),S);if(await core()!='ok')return;smsToast(n)}await api('POST','/inbox/ack',{ids:done})}
+function smsToast(n){let u=$('#ud');if(!u){u=document.createElement('div');u.id='ud';document.body.appendChild(u)}u.innerHTML='<span>'+tr('smsIn',pn(n))+'</span>';u.classList.add('on');clearTimeout(undoT);undoT=setTimeout(hideUndo,5000)}
+async function smsKey(renew){const e=$('#sk');if(!e||!A)return;const r=await api(renew?'POST':'GET','/key');e.value=r.s==200?r.k:'';e.placeholder=r.s==200?'':tr('xFail')}
+async function sync(){if(!A)return;if(busy){again=true;return}busy=true;again=false;stat='';setStat();const r=await core();if(r=='ok')try{await pull()}catch(e){}busy=false;stat=r=='ok'?'':r;render();setStat();acView();if(again&&A&&r!='off'){again=false;setTimeout(sync,0)}}
 function setStat(){const e=$('#sb');if(!e)return;if(!A){e.hidden=true;return}e.hidden=false;let t,c;
 if(busy){t=tr('syncing');c='sy'}else if(navigator.onLine===false||stat=='off'){t=pend?tr('offPend',pn(pend)):tr('offline');c='of'}else if(stat=='auth'){t=tr('authNeed');c='pd'}else if(pend){t=tr('pendS',pn(pend));c='pd'}else{t=tr('synced');c='ok'}
 e.textContent=t;e.className='sb '+c}
@@ -322,6 +337,7 @@ $('#smd').hidden=!!t;$('#smd').open=false;$('#sms').value='';$('#smm').textConte
 const cl=()=>{cv=null;cvBack=null;ed=null;document.querySelectorAll('.ov2').forEach(o=>o.classList.remove('on'))};
 function submit(){const am=+nd($('#am').value).replace(/\D/g,'');if(!am){$('#am').focus();return}const c=$('#ct').value,y=+$('#dy').value,m=+$('#dm').value,d=+$('#dd').value;
 const o={type:ty,amount:am,description:$('#ds').value.trim()||c,category:c,date:j2i(y,m,d)},et=ed&&S.transactions.find(x=>x.id==ed);if(et){Object.assign(et,o);et.u=Date.now()}else S.transactions.push(Object.assign({id:Date.now()+'-'+Math.random().toString(36).slice(2,8)},o));save();cy=y;cm=m;mark(1);const bk=cvBack;cl();if(bk){cv=bk;$('#cvw').classList.add('on')}render()}
+$('#ak').addEventListener('toggle',()=>{if($('#ak').open)smsKey()});
 $('#am').addEventListener('input',e=>{const r=nd(e.target.value).replace(/\D/g,'');e.target.value=r?fa(Number(r)):''});
 function parseSms(raw){const t=nd(raw).replace(/ي/g,'ی').replace(/ك/g,'ک');let type=null;
 const mi=t.search(/واریز|نشست|دریافت|افزایش|اعتبار/),me=t.search(/برداشت|پرید|خرید|پرداخت|کسر|کاهش|انتقال|هزینه|کارمزد/);
@@ -372,6 +388,8 @@ else if(a=='kp'){ls('ledger-keep',b.checked);A.keep=b.checked;ls(SK,{u:A.u,keep:
 else if(a=='cat'){cv={n:b.dataset.n,all:false};catView();$('#cvw').classList.add('on')}
 else if(a=='cm'){cv.all=b.dataset.v=='1';catView()}
 else if(a=='sa'){const L=smMulti;if(!L.length)return;const now=Date.now();L.forEach((r,i)=>{const cs=catList(r.type),c=cs.includes('متفرقه')?'متفرقه':cs[cs.length-1],d=r.date||T;S.transactions.push({id:(now+i)+'-'+Math.random().toString(36).slice(2,8),type:r.type,amount:r.amount,description:c,category:c,date:j2i(d[0],d[1],d[2])})});const f=L[0].date||T;smMulti=[];save();cy=f[0];cm=f[1];mark(1);render();cl()}
+else if(a=='sk'||a=='su'){const v=a=='sk'?$('#sk').value:API+'/sms';if(v&&navigator.clipboard)navigator.clipboard.writeText(v)}
+else if(a=='sn'){if(confirm(tr('auAsk')))smsKey(true)}
 else if(a=='un'){if(undoTx){const t=Object.assign({},undoTx,{id:Date.now()+'-'+Math.random().toString(36).slice(2,8)});delete t.u;S.transactions.push(t);save();render()}hideUndo()}
 else if(a=='xc'||a=='xj'){const d=new Date().toISOString().slice(0,10),j=a=='xj';expFile('dakhl-'+d+(j?'.json':'.csv'),j?'application/json':'text/csv;charset=utf-8',j?JSON.stringify({transactions:S.transactions,categories:S.categories},null,2):csvText()).then(ok=>{$('#bm').textContent=tr(ok?'xDone':'xFail')})}
 else if(a=='rs'){try{const p=JSON.parse($('#bi').value);if(!Array.isArray(p.transactions))throw 0;S=merge(S,norm(p));save();render();$('#bi').value='';$('#bm').textContent=tr('restored')}catch(x){$('#bm').textContent=tr('badFmt')}}
