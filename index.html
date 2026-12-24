@@ -10,7 +10,12 @@
 <meta name="apple-mobile-web-app-title" content="dakhl">
 <meta name="theme-color" content="#F3F5F9">
 <script>try{var t=localStorage.getItem("ledger-theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t;if(localStorage.getItem("ledger-lang")=="en"){document.documentElement.lang="en";document.documentElement.dir="ltr"}}catch(e){}</script>
-<style>@font-face{font-family:Vazirmatn;src:url(Vazirmatn.woff2) format('woff2');font-weight:100 900;font-display:swap}</style>
+<style>@font-face{font-family:Vazirmatn;src:url(Vazirmatn.woff2) format('woff2');font-weight:100 900;font-display:swap}#ask{position:fixed;inset:0;z-index:90;background:rgba(10,20,40,.45);display:flex;align-items:flex-end}
+#ask .bx{width:100%;max-height:88vh;overflow:auto;background:var(--bg);border-radius:28px 28px 0 0;padding:14px 18px calc(18px + env(safe-area-inset-bottom));text-align:center}
+#ask .a{font-size:30px;font-weight:800}#ask .m{margin:4px 0;opacity:.6}#ask .g{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 0}
+#ask button{font:inherit;border:0;border-radius:999px;padding:13px 8px;color:inherit;background:rgba(127,150,200,.14);box-shadow:0 6px 16px rgba(40,80,150,.13)}
+#ask button.on{background:var(--pr);color:#fff}#ask button.p{color:var(--pr)}#ask button.x{background:none;box-shadow:none;opacity:.6}#ask button.wd{width:100%}#ask input{margin:10px 0}
+</style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <style>
@@ -124,6 +129,7 @@ textarea{direction:ltr;text-align:left;font-size:12px;resize:vertical}
     <h3 class="h2"><i data-i="Palette"></i><span data-t="appear">x</span></h3><div class="sg"><button data-a="th" data-v="auto" data-t="thAuto">x</button><button data-a="th" data-v="light" data-t="thLight">x</button><button data-a="th" data-v="dark" data-t="thDark">x</button></div><p class="nt" style="margin:0" data-t="thNote">x</p></div>
   <div class="sec"><h3><i data-i="Save"></i><span data-t="auH">x</span></h3>
     <p class="nt" style="margin-top:0" data-t="auNote">x</p>
+    <button class="cp" data-a="nf" id="nfb" style="margin-top:0" data-t="nfOn">x</button><p class="nt" id="nfm"></p>
     <details id="ak"><summary data-t="auShow">x</summary>
       <input id="sk" readonly dir="ltr"><button class="cp" data-a="sk" data-t="auCopyK">x</button>
       <button class="cp" data-a="su" data-t="auCopyU">x</button><button class="cp" data-a="sn" data-t="auNew">x</button></details>
@@ -137,7 +143,7 @@ textarea{direction:ltr;text-align:left;font-size:12px;resize:vertical}
     <div class="nt" id="bm"></div>
   </div>
   <div class="sec"><h3><i data-i="Info"></i><span data-t="aboutH">x</span></h3>
-    <div class="srow"><span data-t="ver">x</span><b><span id="vl">۳۵</span></b></div>
+    <div class="srow"><span data-t="ver">x</span><b><span id="vl">۳۶</span></b></div>
     <p class="nt" id="of" style="margin:0 0 8px">حالت آفلاین: در حال بررسی…</p>
     <button class="cp" data-a="up" style="margin-top:0" data-t="upd">x</button>
     <p class="nt" style="margin-bottom:0" data-t="iosNote">x</p>
@@ -165,6 +171,7 @@ const CAT_EN={'خوراک و رستوران':'Food & dining','حمل‌ونقل'
 const cn=n=>LG=='en'&&CAT_EN[n]||n,ds=t=>t.description==t.category?cn(t.category):t.description;
 const TX={fa:{
 appName:'dakhl',
+nfOn:'فعال‌کردن اعلان دخل',nfOk:'اعلان فعال است ✓',nfNo:'اعلان اجازه داده نشد یا پشتیبانی نمی‌شود. اپ را از صفحهٔ اصلی باز کن.',askNew:'تراکنش جدید',askExp:'هزینه',askInc:'درآمد',askLater:'بعداً',askSkip:'ثبت نشود',askSure:'مطمئنی؟ دوباره بزن',askAdd:'+ دستهٔ جدید',askName:'نام دسته',
 smsIn:'{0} تراکنش از پیامک ثبت شد',auH:'ثبت خودکار پیامک',auNote:'با شورتکات آیفون، پیامک بانک خودکار ثبت می‌شود. کلید شخصی را به کسی نده.',auShow:'کلید و آدرس',auCopyK:'کپی کلید',auCopyU:'کپی آدرس',auNew:'ساخت کلید جدید',auAsk:'کلید قبلی از کار می‌افتد. ادامه؟',
 deleted:'حذف شد',undo:'بازگردانی',smsMulti:'{0} پیامک پیدا شد.{1}',smsSkip:' ({0} مورد ناقص ردشد)',smsAll:'ثبت همه ({0})',smsAllNote:'همه با دسته‌ی «متفرقه» ثبت می‌شن؛ بعداً با مداد دسته رو عوض کن.',xCsv:'خروجی CSV (اکسل)',xJson:'خروجی JSON (فایل)',xDone:'فایل آماده شد.',xFail:'ساخت فایل ممکن نشد.',
 showAll:'نمایش همه تراکنش‌ها',showLess:'نمایش کمتر',intro:'برای دیدن و ثبت داده‌هات وارد شو یا ثبت‌نام کن. داده‌ها فقط بعد از ورود نمایش داده می‌شن.',settings:'تنظیمات',smsSum:'پر کردن از پیامک بانک',smsPh:'متن پیامک بانک رو اینجا بچسبون (چند پیامک؟ بینشون یه خط خالی بذار)',expense:'خرج',income:'درآمد',amtLbl:'مبلغ (تومان)',amPh:'مثلاً ۲۵۰٬۰۰۰',descLbl:'توضیحات (اختیاری)',dsPh:'مثلاً ناهار با دوستان',catLbl:'دسته‌بندی',nnPh:'نام دسته جدید',dateLbl:'تاریخ',newTx:'تراکنش جدید',editTx:'ویرایش تراکنش',saveBtn:'ثبت در دفتر',saveEdit:'ذخیره تغییرات',
@@ -180,6 +187,7 @@ smsNoAmt:'مبلغ رو پیدا نکردم؛ دستی وارد کن.',smsTypeUn
 copied:'کپی شد.',selected:'متن انتخاب شد؛ دستی کپی کن.',restored:'بازیابی انجام شد.',badFmt:'فرمت متن پشتیبان درست نیست.'},
 en:{
 appName:'dakhl',
+nfOn:'Enable dakhl notifications',nfOk:'Notifications are on ✓',nfNo:'Notifications were not allowed or are unsupported. Open the app from the Home Screen.',askNew:'New transaction',askExp:'Expense',askInc:'Income',askLater:'Later',askSkip:'Discard',askSure:'Sure? Tap again',askAdd:'+ New category',askName:'Category name',
 smsIn:'{0} transactions added from SMS',auH:'Automatic SMS entry',auNote:'An iPhone shortcut records bank SMS automatically. Keep your key private.',auShow:'Key and address',auCopyK:'Copy key',auCopyU:'Copy address',auNew:'New key',auAsk:'The old key will stop working. Continue?',
 deleted:'Deleted',undo:'Undo',smsMulti:'{0} messages found.{1}',smsSkip:' ({0} incomplete skipped)',smsAll:'Add all ({0})',smsAllNote:'All are added under "Misc"; change the category later with the pencil.',xCsv:'Export CSV (Excel)',xJson:'Export JSON (file)',xDone:'File ready.',xFail:'Could not create the file.',
 showAll:'Show all transactions',showLess:'Show less',intro:'Sign in or sign up to see and record your data. Your data is shown only after you sign in.',settings:'Settings',smsSum:'Fill from a bank SMS',smsPh:'Paste the bank SMS text here (several? separate with a blank line)',expense:'Expense',income:'Income',amtLbl:'Amount (Toman)',amPh:'e.g. 250,000',descLbl:'Description (optional)',dsPh:'e.g. Lunch with friends',catLbl:'Category',nnPh:'New category name',dateLbl:'Date',newTx:'New transaction',editTx:'Edit transaction',saveBtn:'Add to ledger',saveEdit:'Save changes',
@@ -223,15 +231,37 @@ if(g.s==0)return'off';if(g.s!=200)return'fail';
 const srv=g.d?norm(JSON.parse(g.d)):null;if(srv)S=merge(S,srv);if(srv&&sig(S)==sig(srv))break;
 const r=await api('PUT','/data',{d:JSON.stringify(S),r:g.r});if(r.s==200)break;if(r.s==0)return'off';if(r.s!=409||i==2)return'fail'}
 if(!again){pend=0;ls(pkey(A.u),0)}S.t=Date.now();ls(dkey(A.u),S);return'ok'}catch(e){return'fail'}}
-async function pull(){const u=A.u,r=await api('GET','/inbox');if(r.s!=200||!A||A.u!=u)return;const done=[];let n=0;
-for(const it of r.items){const x=parseSms(it.body),o=/^t:(income|expense):(.+)$/.exec(it.cat||''),type=o?o[1]:x.type;if(!x.amount||!type)continue;done.push(it.id);const id=it.ts+'-sms'+it.id;if(S.deleted[id]||S.transactions.some(t=>t.id==id))continue;
+const picked={},later={};let nfKey='',nfTried=false;
+function showAsk(q){const old=$('#ask');if(!q){if(old)old.remove();return}if(old&&old.dataset.id==q.id)return;if(old)old.remove();
+const w=document.createElement('div');w.id='ask';w.dataset.id=q.id;document.body.appendChild(w);let type=q.type,add=false,sure=false;
+const el=(tag,cls,txt,par)=>{const e=document.createElement(tag);e.className=cls;e.textContent=txt;par.appendChild(e);return e};
+const close=v=>{if(v)picked[q.id]=v;else later[q.id]=1;w.remove();sync()};
+const draw=()=>{w.textContent='';const b=el('div','bx','',w);el('p','m',tr('askNew'),b);el('div','a',fa(q.amount),b);
+let g=el('div','g','',b);[['expense','askExp'],['income','askInc']].forEach(t=>el('button',type==t[0]?'on':'',tr(t[1]),g).onclick=()=>{type=t[0];draw()});
+g=el('div','g','',b);catList(type).forEach(c=>el('button','',cn(c),g).onclick=()=>close('t:'+type+':'+c));
+el('button','p',tr('askAdd'),g).onclick=()=>{add=!add;draw()};
+if(add){const i=el('input','','',b);i.placeholder=tr('askName');i.maxLength=40;el('button','on wd','✓',b).onclick=()=>{const v=i.value.trim();if(v)close('t:'+type+':'+v)};i.focus()}
+g=el('div','g','',b);el('button','x',tr('askLater'),g).onclick=()=>close();el('button','x',tr(sure?'askSure':'askSkip'),g).onclick=()=>{if(sure)return close('skip');sure=true;draw()}};draw()}
+const nfCan=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
+function nfUi(on){const b=$('#nfb');if(b)b.textContent=tr(on?'nfOk':'nfOn')}
+async function nfSync(){if(!A||!nfCan())return;if(!nfKey){const r=await api('GET','/push');if(r.s!=200)return;nfKey=r.k}
+if(Notification.permission!='granted')return nfUi(false);
+const reg=await navigator.serviceWorker.ready;let s=await reg.pushManager.getSubscription();
+if(!s)s=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:Uint8Array.from(atob(nfKey.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))});
+const r=await api('POST','/push',{e:s.endpoint});nfUi(r.s==200)}
+async function nfAsk(){const m=$('#nfm');m.textContent='';try{if(!nfCan()||await Notification.requestPermission()!='granted')throw 0;await nfSync()}catch(e){m.textContent=tr('nfNo')}}
+document.addEventListener('click',e=>{if(e.target.closest('[data-a=nf]'))nfAsk()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)for(const k in later)delete later[k]});
+if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{if(e.data=='sms'){for(const k in later)delete later[k];sync()}});
+async function pull(){const u=A.u,r=await api('GET','/inbox');if(r.s!=200||!A||A.u!=u)return;const done=[],ask=[];let n=0;
+for(const it of r.items){const p=picked[it.id];if(p=='skip'){done.push(it.id);continue}if(p)it.cat=p;const x=parseSms(it.body),o=/^t:(income|expense):(.+)$/.exec(it.cat||''),type=o?o[1]:x.type;if(!x.amount||!type)continue;if(!it.cat){if(!later[it.id])ask.push({id:it.id,amount:x.amount,type});continue}done.push(it.id);const id=it.ts+'-sms'+it.id;if(S.deleted[id]||S.transactions.some(t=>t.id==id))continue;
 if(o&&!catList(type).includes(o[2])){const k='c:'+type+':'+o[2];if(S.deleted[k])S.deleted[k]=-Date.now();if(!(type=='expense'?EC:IN).includes(o[2])&&!S.categories[type].includes(o[2]))S.categories[type].push(o[2])}
 const c=o?o[2]:catList(type).includes(it.cat)?it.cat:'متفرقه',w=new Date(it.ts),d=x.date?j2i(x.date[0],x.date[1],x.date[2]):w.getFullYear()+'-'+p2n(w.getMonth()+1)+'-'+p2n(w.getDate());
 S.transactions.push({id,type,amount:x.amount,description:c,category:c,date:d});n++}
-if(!done.length)return;if(n){ls(dkey(u),S);if(await core()!='ok')return;smsToast(n)}await api('POST','/inbox/ack',{ids:done})}
+showAsk(ask[0]);if(!done.length)return;if(n){ls(dkey(u),S);if(await core()!='ok')return;smsToast(n)}await api('POST','/inbox/ack',{ids:done})}
 function smsToast(n){let u=$('#ud');if(!u){u=document.createElement('div');u.id='ud';document.body.appendChild(u)}u.innerHTML='<span>'+tr('smsIn',pn(n))+'</span>';u.classList.add('on');clearTimeout(undoT);undoT=setTimeout(hideUndo,5000)}
-async function smsKey(renew){const e=$('#sk');if(!e||!A)return;const r=await api(renew?'POST':'GET','/key');e.value=r.s==200?r.k:'';e.placeholder=r.s==200?'':tr('xFail')}
-async function sync(){if(!A)return;if(busy){again=true;return}busy=true;again=false;stat='';setStat();const r=await core();if(r=='ok')try{await pull()}catch(e){}busy=false;stat=r=='ok'?'':r;render();setStat();acView();if(again&&A&&r!='off'){again=false;setTimeout(sync,0)}}
+async function smsKey(renew){const e=$('#sk');if(!e||!A)return;nfSync().catch(()=>{});const r=await api(renew?'POST':'GET','/key');e.value=r.s==200?r.k:'';e.placeholder=r.s==200?'':tr('xFail')}
+async function sync(){if(!A)return;if(busy){again=true;return}busy=true;again=false;stat='';setStat();const r=await core();if(r=='ok'){try{await pull()}catch(e){}if(!nfTried){nfTried=true;nfSync().catch(()=>{nfTried=false})}}busy=false;stat=r=='ok'?'':r;render();setStat();acView();if(again&&A&&r!='off'){again=false;setTimeout(sync,0)}}
 function setStat(){const e=$('#sb');if(!e)return;if(!A){e.hidden=true;return}e.hidden=false;let t,c;
 if(busy){t=tr('syncing');c='sy'}else if(navigator.onLine===false||stat=='off'){t=pend?tr('offPend',pn(pend)):tr('offline');c='of'}else if(stat=='auth'){t=tr('authNeed');c='pd'}else if(pend){t=tr('pendS',pn(pend));c='pd'}else{t=tr('synced');c='ok'}
 e.textContent=t;e.className='sb '+c}
@@ -263,7 +293,7 @@ smsg='';acView();render();setStat()}
 const thm=m=>{const r=document.documentElement;if(m=='light'||m=='dark')r.dataset.theme=m;else{delete r.dataset.theme;m='auto'}document.querySelectorAll('[data-a=th]').forEach(x=>x.classList.toggle('on',x.dataset.v==m));const d=m=='dark'||(m=='auto'&&matchMedia('(prefers-color-scheme:dark)').matches),mt=document.querySelector('meta[name=theme-color]');if(mt)mt.content=d?'#0E131B':'#F3F5F9'};
 try{thm(localStorage.getItem('ledger-theme'))}catch(e){thm('auto')}
 document.addEventListener('change',e=>{if(e.target.id=='ak')ls('ledger-keep',e.target.checked)});
-function hardUpdate(){const f=()=>location.reload();if(!navigator.serviceWorker||!window.caches)return f();caches.keys().then(k=>Promise.all(k.map(x=>caches.delete(x)))).then(()=>navigator.serviceWorker.getRegistrations()).then(r=>Promise.all(r.map(x=>x.unregister()))).then(f,f)}
+function hardUpdate(){const f=()=>location.reload();if(!navigator.serviceWorker||!window.caches)return f();caches.keys().then(k=>Promise.all(k.map(x=>caches.delete(x)))).then(()=>navigator.serviceWorker.getRegistrations()).then(r=>Promise.all(r.map(x=>x.update()))).then(f,f)}
 (function(){const el=document.createElement('div');el.id='ptr';el.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--pr)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>';document.body.appendChild(el);
 const W=document.querySelector('.w'),ic0=el.firstChild;let y0=null,dy=0,run=false;
 const pos=p=>{W.style.transform=p?'translateY('+p+'px)':'';el.style.opacity=Math.min(1,p/36);if(!el.classList.contains('sp'))ic0.style.transform='rotate('+p*5+'deg)'},
